@@ -95,16 +95,10 @@ Outlined below are some steps, in order of complexity:
 
 If your keyboard is still not recognized and you are running a **Linux-based distribution**, you need to setup some custom udev rules to allow access to `hidraw` devices for regular users:
 
-First, write this text to `/etc/udev/rules.d/92-via.rules`:
-
-```
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
-```
-
-Then, reload `udev` by running this command as `root`:
-
-```
-udevadm control --reload-rules && udevadm trigger
+```bash
+echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="a8f8", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-bastardkb.rules
+sudo udevadm control --reload
+sudo udevadm trigger --subsystem-match=hidraw
 ```
 
 # Glossary
